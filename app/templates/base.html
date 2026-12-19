@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+      content="RecycLens uses artificial intelligence to identify waste materials and provide responsible disposal guidance.">
+    <meta name="theme-color" content="#EFECE6">
+
+    <link rel="icon" type="image/svg+xml"
+      href="{{ url_for('static', filename='images/favicon.svg') }}">
+
+
+    <title>{% block title %}RecycLens | AI Waste Intelligence{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="{{ url_for('index') }}" class="brand">
+            <img
+                src="{{ url_for('static', filename='images/recyclens-logo.svg') }}"
+                alt="RecycLens logo"
+                class="brand-logo"
+            >
+        </a>
+
+        <span class="nav-label">AI POWERED WASTE CLASSIFICATION</span>
+    </nav>
+
+    <main class="main-container">
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for message in messages %}
+                        <div class="flash-message">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+    <footer class="footer">
+        <p>RECYCLENS &copy; 2026 — WASTE LESS. SEE MORE. RECYCLE SMARTER.</p>
+        <p class="footer-note">
+    Developed by Ashmit Tomar · AI-powered waste classification.
+    Always check local disposal rules.
+</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>

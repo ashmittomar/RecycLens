@@ -1,0 +1,127 @@
+
+{% extends "base.html" %}
+
+{% block title %}Analysis Result | RecycLens{% endblock %}
+
+{% block content %}
+
+<section class="result-page">
+
+    <div class="result-topbar">
+        <a href="{{ url_for('index') }}" class="back-link">
+            ← NEW ANALYSIS
+        </a>
+        <span class="eyebrow">WASTE ANALYSIS REPORT / 001</span>
+    </div>
+
+    <div class="result-heading">
+        <span class="eyebrow">ANALYSIS COMPLETE</span>
+        <h1>YOUR WASTE.<br><span>IDENTIFIED.</span></h1>
+    </div>
+
+    {% if low_confidence %}
+    <div class="warning-banner">
+        <strong>LOW CONFIDENCE PREDICTION</strong>
+
+        <p>
+            {{ recommendation.verification_message
+            or "The model is uncertain. Please verify the material manually." }}
+        </p>
+    </div>
+    {% endif %}
+
+    <div class="result-grid">
+
+        <div class="result-image-card">
+            <div class="card-label">01 / UPLOADED MATERIAL</div>
+            <img src="{{ image_url }}" alt="Uploaded waste image">
+            <div class="image-caption">IMAGE SUBMITTED FOR ANALYSIS</div>
+        </div>
+
+        <div class="prediction-card">
+            <div class="card-label">02 / MODEL PREDICTION</div>
+
+            <span class="prediction-label">IDENTIFIED CATEGORY</span>
+
+            <h2>{{ category }}</h2>
+
+            <div class="confidence-area">
+                <div class="confidence-header">
+                    <span>MODEL CONFIDENCE</span>
+                    <strong>{{ "%.2f"|format(confidence) }}%</strong>
+                </div>
+
+                <div class="confidence-track">
+                    <div class="confidence-fill"
+                         style="width: {{ confidence }}%;"></div>
+                </div>
+            </div>
+
+            <div class="prediction-divider"></div>
+
+            <h3 class="small-heading">TOP 3 PREDICTIONS</h3>
+
+            {% for item in top_predictions %}
+            <div class="top-prediction">
+                <span>{{ item.category }}</span>
+                <strong>{{ "%.2f"|format(item.confidence) }}%</strong>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <section class="recommendation-section">
+
+        <div class="recommendation-heading">
+            <span class="eyebrow">03 / DISPOSAL INTELLIGENCE</span>
+            <h2>WHAT SHOULD YOU<br>DO WITH IT?</h2>
+        </div>
+
+        <div class="recommendation-card">
+
+            <div class="recommendation-top">
+                <span class="card-label">DISPOSAL STATUS</span>
+
+                <span class="status-badge {{ recommendation.status_type }}">
+                    {{ recommendation.status }}
+                </span>
+            </div>
+
+            <p class="recommendation-summary">
+                {{ recommendation.summary }}
+            </p>
+
+            <div class="recommendation-divider"></div>
+
+            <h3 class="small-heading">RECOMMENDED ACTIONS</h3>
+
+            <ol class="action-list">
+                {% for step in recommendation.steps %}
+                <li>{{ step }}</li>
+                {% endfor %}
+            </ol>
+
+            <div class="caution-box">
+                <strong>PLEASE NOTE</strong>
+                <p>{{ recommendation.caution }}</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="result-actions">
+        <a href="{{ url_for('index') }}" class="primary-button link-button">
+            ANALYSE ANOTHER IMAGE <span>↗</span>
+        </a>
+    </div>
+
+    <p class="result-disclaimer">
+        AI predictions are estimates, not material verification.
+        Always follow local waste collection and recycling guidelines.
+    </p>
+
+</section>
+
+{% endblock %}

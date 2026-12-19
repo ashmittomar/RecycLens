@@ -1,0 +1,38 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Dataset and experiments
+dataset/
+notebooks/
+reports/
+src/
+check_*.py
+evaluate_external.py
+download_external_images.py
+test_*.py
+
+# Trained models
+models/
+*.keras
+*.h5
+
+# Temporary uploads
+app/static/uploads/*
+!app/static/uploads/.gitkeep
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Deployment
+.vercel/
+
+# OS files
+.DS_Store
+Thumbs.db

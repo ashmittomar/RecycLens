@@ -1,0 +1,133 @@
+
+{% extends "base.html" %}
+
+{% block title %}Identify Your Waste | RecycLens{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+        <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            SMARTER WASTE MANAGEMENT
+        </div>
+
+        <h1>
+            IDENTIFY<br>
+            YOUR <span>WASTE.</span>
+        </h1>
+
+        <p class="hero-description">
+            Turn waste into informed decisions.
+            Upload an image and let artificial intelligence
+            identify its category and suggest responsible disposal options.
+        </p>
+
+        <div class="hero-tags">
+            <span>01 / UPLOAD</span>
+            <span>02 / ANALYSE</span>
+            <span>03 / DISCOVER</span>
+        </div>
+    </div>
+
+    <div class="upload-section">
+
+        <div class="upload-heading">
+            <span class="section-number">01</span>
+            <h2>START YOUR SCAN</h2>
+        </div>
+
+        <form action="{{ url_for('predict') }}"
+              method="POST"
+              enctype="multipart/form-data"
+              id="uploadForm">
+
+            <label for="imageInput" class="upload-box" id="dropZone">
+
+                <div class="upload-icon">
+                    <svg viewBox="0 0 64 64" width="55" height="55"
+                         fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M32 43V10M20 22L32 10L44 22"
+                              stroke="#1D4ED8" stroke-width="4"
+                              stroke-linecap="square"/>
+                        <path d="M10 39V53H54V39"
+                              stroke="#1D4ED8" stroke-width="4"/>
+                        <path d="M24 53H40"
+                              stroke="#EA580C" stroke-width="4"/>
+                    </svg>
+                </div>
+
+                <h3>DROP YOUR IMAGE HERE</h3>
+
+                <p>or click to browse files</p>
+
+                <span class="file-formats">JPG / JPEG / PNG · MAX 8 MB</span>
+
+                <input type="file"
+                       name="image"
+                       id="imageInput"
+                       accept=".jpg,.jpeg,.png"
+                       required>
+            </label>
+
+            <div id="previewContainer" class="preview-container hidden">
+                <img id="imagePreview" src="" alt="Selected image preview">
+                <div class="preview-info">
+                    <strong id="fileName">Selected image</strong>
+                    <span id="fileSize"></span>
+                </div>
+                <button type="button" id="removeImage" class="remove-button">
+                    REMOVE
+                </button>
+            </div>
+
+            <button type="submit" class="primary-button" id="analyseButton">
+                ANALYSE MY WASTE
+                <span>↗</span>
+            </button>
+
+            <p class="upload-note">
+                Your image will be analysed by our trained EfficientNetB0 model.
+            </p>
+
+        </form>
+    </div>
+
+</section>
+
+<section class="category-section">
+
+    <div class="category-heading">
+        <div>
+            <span class="eyebrow">OUR CLASSIFICATION SYSTEM</span>
+            <h2>ONE MODEL. NINE CATEGORIES.</h2>
+        </div>
+        <span class="category-count">09 TYPES</span>
+    </div>
+
+    <div class="category-grid">
+        <div class="category-card"><span>01</span>CARDBOARD</div>
+        <div class="category-card"><span>02</span>FOOD ORGANICS</div>
+        <div class="category-card"><span>03</span>GLASS</div>
+        <div class="category-card"><span>04</span>METAL</div>
+        <div class="category-card"><span>05</span>MISC. TRASH</div>
+        <div class="category-card"><span>06</span>PAPER</div>
+        <div class="category-card"><span>07</span>PLASTIC</div>
+        <div class="category-card"><span>08</span>TEXTILE TRASH</div>
+        <div class="category-card"><span>09</span>VEGETATION</div>
+    </div>
+
+</section>
+
+<section class="disclaimer">
+    <span class="disclaimer-mark">!</span>
+    <p>
+        <strong>IMPORTANT:</strong>
+        RecycLens provides AI-assisted image classification.
+        It does not verify the exact composition or contamination of an item.
+        Recycling availability depends on your local facilities.
+    </p>
+</section>
+
+{% endblock %}
