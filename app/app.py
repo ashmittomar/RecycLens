@@ -24,7 +24,12 @@ from app.recommendations import get_recommendation
 app = Flask(__name__)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-UPLOAD_FOLDER = Path(__file__).resolve().parent / "static" / "uploads"
+
+# Vercel provides writable temporary storage through /tmp
+if os.environ.get("VERCEL"):
+    UPLOAD_FOLDER = Path("/tmp/recyclens_uploads")
+else:
+    UPLOAD_FOLDER = Path(__file__).resolve().parent / "static" / "uploads"
 
 UPLOAD_FOLDER.mkdir(parents=True, exist_ok=True)
 
